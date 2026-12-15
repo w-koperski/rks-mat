@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { club } from '$lib/club';
 	import { anniversary } from '$lib/archive';
 	import Coaches from '$lib/Coaches.svelte';
@@ -55,16 +56,30 @@
 			role="img"
 			aria-label="Porcelanowe figury z bordowym paskiem: wieża, skoczek i pion"
 		>
-			<img class="rook" src="/wieza-small.webp" width="260" height="449" alt="" loading="lazy" />
+			<img
+				class="rook"
+				src="{base}/wieza-small.webp"
+				width="260"
+				height="449"
+				alt=""
+				loading="lazy"
+			/>
 			<img
 				class="knight"
-				src="/skoczek-small.webp"
+				src="{base}/skoczek-small.webp"
 				width="360"
 				height="581"
 				alt=""
 				loading="lazy"
 			/>
-			<img class="pawn" src="/pion-small.webp" width="260" height="457" alt="" loading="lazy" />
+			<img
+				class="pawn"
+				src="{base}/pion-small.webp"
+				width="260"
+				height="457"
+				alt=""
+				loading="lazy"
+			/>
 		</div>
 		<div>
 			<h2>Skoczek z Bykowiny</h2>

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { base, resolve } from '$app/paths';
 	import { club, pages, origin } from '$lib/club';
 	import Icon from '$lib/Icon.svelte';
 	let { children } = $props();
-	const current = $derived(pages.find((p) => p.path === page.url.pathname));
+	const path = $derived(page.url.pathname.slice(base.length).replace(/\/$/, '') || '/');
+	const current = $derived(pages.find((p) => p.path === path));
 	const title = $derived(`${current?.name ?? 'Nie znaleziono strony'} | RKS „Mat” Ruda Śląska`);
 </script>
 
@@ -27,7 +28,7 @@
 <header id="poczatek" tabindex="-1">
 	<div class="wrap mast">
 		<a href={resolve('/')} class="brand">
-			<img src="/logo-medium.webp" alt="" width="64" height="64" /><span>
+			<img src="{base}/logo-medium.webp" alt="" width="64" height="64" /><span>
 				RKS „Mat”<small>Ruda Śląska</small>
 			</span>
 		</a>

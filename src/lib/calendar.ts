@@ -1,3 +1,4 @@
+import { base } from '$app/paths';
 import { readable } from 'svelte/store';
 import { agenda, valid } from './schedule';
 
@@ -15,7 +16,7 @@ export const calendar = readable(agenda(null, Date.now()), (set) => {
 		request = controller;
 		const timer = setTimeout(() => controller.abort(), 8000);
 		try {
-			const response = await fetch('/schedule.json', {
+			const response = await fetch(`${base}/schedule.json`, {
 				cache: 'no-store',
 				signal: controller.signal
 			});

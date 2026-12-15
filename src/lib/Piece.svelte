@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import Icon from './Icon.svelte';
 	import { onMount } from 'svelte';
 	const pieces = {
@@ -36,7 +37,7 @@
 </script>
 
 {#key move}
-	<div class="scene {name}" aria-hidden="true" style:--mask={`url('/${name}-small.webp')`}>
+	<div class="scene {name}" aria-hidden="true" style:--mask={`url('${base}/${name}-small.webp')`}>
 		<div class="studio"></div>
 		<svg viewBox="0 0 1000 1000" class="board">
 			<defs>
@@ -65,8 +66,8 @@
 			<div class="porcelain">
 				<img
 					alt=""
-					src={`/${name}-bykowina.webp`}
-					srcset={`/${name}-small.webp ${model.small}w, /${name}-bykowina.webp ${model.width}w`}
+					src={`${base}/${name}-bykowina.webp`}
+					srcset={`${base}/${name}-small.webp ${model.small}w, ${base}/${name}-bykowina.webp ${model.width}w`}
 					sizes={name === 'skoczek'
 						? '(max-width:760px) 36vw, (max-width:1350px) 24vw, 375px'
 						: '(max-width:760px) 20vw, (max-width:1440px) 14vw, 200px'}

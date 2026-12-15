@@ -5,8 +5,8 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 export default {
 	preprocess: vitePreprocess(),
 	kit: {
-		adapter: adapter({ precompress: true }),
+		adapter: adapter({ precompress: !process.env.VITE_PAGES }),
 		inlineStyleThreshold: 20000,
-		paths: { relative: false }
+		paths: { relative: false, base: process.env.BASE_PATH || '' }
 	}
 };

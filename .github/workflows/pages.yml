@@ -1,0 +1,64 @@
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.TRAINING_CALENDAR_ID != '')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build static site
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          VITE_PAGES: '1'
+        run: |
+          pnpm run build
+          bash deploy/pages.sh
+      - name: Sync public calendars
+        if: vars.TRAINING_CALENDAR_ID != ''
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          TRAINING_CALENDAR_ID: ${{ vars.TRAINING_CALENDAR_ID }}
+          TOURNAMENT_CALENDAR_ID: ${{ vars.TOURNAMENT_CALENDAR_ID }}
+          SCHEDULE_PATH: ${{ runner.temp }}/schedule.json
+        run: |
+          python3 -I sync/schedule_sync.py
+          cp "$SCHEDULE_PATH" build/schedule.json
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import Icon from './Icon.svelte';
 	const coaches = [
 		{
@@ -32,8 +33,8 @@
 			<article>
 				<img
 					loading="lazy"
-					src={`/${coach.id}.webp`}
-					srcset={`/${coach.id}-small.webp 480w, /${coach.id}.webp 840w`}
+					src={`${base}/${coach.id}.webp`}
+					srcset={`${base}/${coach.id}-small.webp 480w, ${base}/${coach.id}.webp 840w`}
 					sizes="(max-width:760px) 89vw, (max-width:1450px) 27vw, 394px"
 					alt={coach.name}
 					width="840"

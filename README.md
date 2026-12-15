@@ -2,6 +2,12 @@
 
 Publiczna strona klubu szachowego. SvelteKit 2 generuje statyczne strony po polsku, Nginx udostępnia je na porcie 8080. Nie trzeba uruchamiać bazy danych ani podawać kluczy, żeby otworzyć stronę.
 
+## GitHub Pages
+
+Ustaw `main` jako domyślną gałąź i wybierz **Settings → Pages → GitHub Actions**. Workflow `GitHub Pages` publikuje po pushu na `main` lub ręcznie przez **Run workflow**. Po ustawieniu domeny `rksmat.pl` uruchom go ponownie, żeby zmienić ścieżkę z `/rks-mat` na `/`.
+
+Bez konfiguracji strona pokazuje plan zastępczy. W **Settings → Secrets and variables → Actions** dodaj sekret `GOOGLE_API_KEY`, a następnie zmienne `TOURNAMENT_CALENDAR_ID` i `TRAINING_CALENDAR_ID`. Ta ostatnia włącza synchronizację przy publikacji i co 15 minut. Błąd synchronizacji zatrzymuje publikację, zachowując poprzednią wersję strony.
+
 ## Lokalnie
 
 ```sh
