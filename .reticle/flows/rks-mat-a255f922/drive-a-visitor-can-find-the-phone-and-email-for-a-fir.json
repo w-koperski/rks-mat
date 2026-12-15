@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "name": "drive-a-visitor-can-find-the-phone-and-email-for-a-fir",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797366769479,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "first-visit"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/kontakt"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "testid": "club-phone"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "testid": "club-email"
+            }
+          }
+        ]
+      },
+      "page": "/",
+      "endPage": "/kontakt",
+      "source": {
+        "file": "src/routes/+page.svelte",
+        "line": 18
+      }
+    }
+  ],
+  "startPath": "/",
+  "intent": "A visitor can find the phone and email for a first training session.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/kontakt"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-a-visitor-can-find-the-phone-and-email-for-a-fir"
+}

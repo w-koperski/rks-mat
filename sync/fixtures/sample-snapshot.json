@@ -1,0 +1,37 @@
+{
+	"updatedAt": "2026-05-01T08:00:00+02:00",
+	"weekdays": [2, 4],
+	"trainings": [
+		{
+			"title": "Trening",
+			"start": "2026-05-05T18:00:00+02:00",
+			"end": "2026-05-05T20:00:00+02:00",
+			"kind": "training"
+		},
+		{
+			"title": "Odwołane",
+			"start": "2026-05-07T18:00:00+02:00",
+			"end": "2026-05-07T20:00:00+02:00",
+			"kind": "cancelled"
+		},
+		{
+			"title": "Przerwa wakacyjna",
+			"start": "2026-07-01",
+			"end": "2026-08-01",
+			"kind": "notice"
+		}
+	],
+	"tournaments": [
+		{
+			"title": "Turniej otwarty",
+			"start": "2026-06-13",
+			"end": "2026-06-14",
+			"links": [
+				{
+					"label": "ChessArbiter",
+					"url": "https://www.chessarbiter.com/turnieje/2026/ti_123/"
+				}
+			]
+		}
+	]
+}

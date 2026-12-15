@@ -1,25 +1,12 @@
-import adapter from '@sveltejs/adapter-node';
-import { vitePreprocess } from '@sveltejs/kit/vite';
+import adapter from '@sveltejs/adapter-static';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
-const config = {
+export default {
+	preprocess: vitePreprocess(),
 	kit: {
-		adapter: adapter({
-			precompress: true
-		})
-	},
-	preprocess: [
-		vitePreprocess({
-			postcss: true
-		})
-	],
-	vitePlugin: {
-		experimental: {
-			inspector: {
-				holdMode: true
-			}
-		}
+		adapter: adapter({ precompress: true }),
+		inlineStyleThreshold: 20000,
+		paths: { relative: false }
 	}
 };
-
-export default config;

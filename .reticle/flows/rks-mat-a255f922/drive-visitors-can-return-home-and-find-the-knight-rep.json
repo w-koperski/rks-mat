@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "name": "drive-visitors-can-return-home-and-find-the-knight-rep",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797369520930,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "RKS „Mat” Ruda Śląska"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Powtórz ruch skoczka"
+            }
+          }
+        ]
+      },
+      "page": "/treningi",
+      "endPage": "/",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 29
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Powtórz ruch skoczka"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "animation",
+        "completed": true
+      },
+      "timeoutMs": 4000,
+      "page": "/",
+      "source": {
+        "file": "src/lib/Piece.svelte",
+        "line": 82
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Powtórz ruch skoczka"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "animation",
+        "name": "mat-knight-jump",
+        "completed": true
+      },
+      "timeoutMs": 4000,
+      "page": "/",
+      "source": {
+        "file": "src/lib/Piece.svelte",
+        "line": 82
+      }
+    }
+  ],
+  "startPath": "/treningi",
+  "intent": "Visitors can return home and find the knight replay control.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/treningi"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-visitors-can-return-home-and-find-the-knight-rep"
+}

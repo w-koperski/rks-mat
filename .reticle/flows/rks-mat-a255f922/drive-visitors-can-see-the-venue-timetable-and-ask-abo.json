@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "name": "drive-visitors-can-see-the-venue-timetable-and-ask-abo",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797366839150,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Plan treningów"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/treningi"
+          },
+          {
+            "kind": "text",
+            "contains": "wtorek",
+            "satisfies": {
+              "property": "matchesPattern",
+              "pattern": "wtorek \\d[\\d,.]*:\\d[\\d,.]*–\\d[\\d,.]*:\\d[\\d,.]*"
+            }
+          },
+          {
+            "kind": "text",
+            "contains": "czwartek",
+            "satisfies": {
+              "property": "matchesPattern",
+              "pattern": "czwartek \\d[\\d,.]*:\\d[\\d,.]*–\\d[\\d,.]*:\\d[\\d,.]*"
+            }
+          },
+          {
+            "kind": "text",
+            "contains": "17:15–19:00"
+          }
+        ]
+      },
+      "page": "/kontakt",
+      "endPage": "/treningi",
+      "source": {
+        "file": "src/routes/kontakt/+page.svelte",
+        "line": 36
+      }
+    }
+  ],
+  "startPath": "/kontakt",
+  "intent": "Visitors can see the venue timetable and ask about a first session.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/kontakt"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/treningi"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-visitors-can-see-the-venue-timetable-and-ask-abo"
+}

@@ -1,0 +1,196 @@
+{
+  "version": 2,
+  "name": "drive-visitors-can-find-the-verified-club-tournament-g",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797367089591,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Turnieje",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/turnieje"
+          },
+          {
+            "kind": "text",
+            "contains": "Wyniki turniejów"
+          },
+          {
+            "kind": "text",
+            "contains": "Gramy dla WOŚP"
+          },
+          {
+            "kind": "text",
+            "contains": "Do lat",
+            "satisfies": {
+              "property": "matchesPattern",
+              "pattern": "Do lat \\d[\\d,.]*"
+            }
+          },
+          {
+            "kind": "text",
+            "contains": "Rudzka Jesień"
+          }
+        ]
+      },
+      "page": "/kontakt",
+      "endPage": "/turnieje",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 36
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Klub",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/klub"
+          },
+          {
+            "kind": "text",
+            "contains": "Turniej na",
+            "satisfies": {
+              "property": "matchesPattern",
+              "pattern": "Turniej na \\d[\\d,.]*-lecie"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "testid": "anna-hampel"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "testid": "dariusz-smagacz"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "testid": "marian-twardon"
+            }
+          }
+        ]
+      },
+      "page": "/turnieje",
+      "endPage": "/klub",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 36
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "anna-hampel"
+      },
+      "args": {},
+      "action": "click",
+      "page": "/klub",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 45
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "dariusz-smagacz"
+      },
+      "args": {},
+      "action": "click",
+      "page": "/klub",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 45
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "marian-twardon"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "aniahampel8@gmail.com"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "dariuszszachista@onet.pl"
+            }
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "link",
+              "name": "mtwardon@interia.pl"
+            }
+          }
+        ]
+      },
+      "page": "/klub",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 45
+      }
+    }
+  ],
+  "startPath": "/kontakt",
+  "intent": "Visitors can find the verified club tournament groups and results.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/kontakt"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/klub"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-visitors-can-find-the-verified-club-tournament-g"
+}

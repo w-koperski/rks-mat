@@ -1,0 +1,139 @@
+{
+  "version": 2,
+  "name": "drive-readers-can-choose-a-coaching-profile",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797367749138,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Klub",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "route",
+        "pathname": "/klub"
+      },
+      "page": "/treningi",
+      "endPage": "/klub",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 36
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "anna-hampel"
+      },
+      "args": {},
+      "action": "click",
+      "page": "/klub",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 45
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "dariusz-smagacz"
+      },
+      "args": {},
+      "action": "click",
+      "page": "/klub",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 45
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "marian-twardon"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "text",
+            "contains": "Zaczynała jako zawodniczka",
+            "visible": true
+          },
+          {
+            "kind": "text",
+            "contains": "Trenował juniorów",
+            "visible": true
+          },
+          {
+            "kind": "text",
+            "visible": true,
+            "contains": "W latach",
+            "satisfies": {
+              "property": "matchesPattern",
+              "pattern": "W latach \\d[\\d,.]*–\\d[\\d,.]*"
+            }
+          },
+          {
+            "kind": "allOf",
+            "predicates": [
+              {
+                "kind": "text",
+                "contains": "Zaczynała jako zawodniczka",
+                "visible": true
+              },
+              {
+                "kind": "text",
+                "contains": "Trenował juniorów",
+                "visible": true
+              },
+              {
+                "kind": "text",
+                "visible": true,
+                "contains": "W latach",
+                "satisfies": {
+                  "property": "matchesPattern",
+                  "pattern": "W latach \\d[\\d,.]*–\\d[\\d,.]*"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "page": "/klub",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 45
+      }
+    }
+  ],
+  "startPath": "/treningi",
+  "intent": "Readers can choose a coaching profile.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/treningi"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/klub"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-readers-can-choose-a-coaching-profile"
+}

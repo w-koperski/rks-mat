@@ -1,0 +1,176 @@
+{
+  "version": 2,
+  "name": "drive-a-visitor-can-find-the-replay-on-treningi",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797370027856,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Treningi",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/treningi"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Powtórz ruch piona"
+            }
+          }
+        ]
+      },
+      "page": "/treningi",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 36
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Powtórz ruch piona"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "animation",
+        "name": "mat-pawn-advance",
+        "completed": true
+      },
+      "timeoutMs": 4500,
+      "page": "/treningi",
+      "source": {
+        "file": "src/lib/Piece.svelte",
+        "line": 82
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Turnieje",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/turnieje"
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "button",
+              "name": "Powtórz ruch wieży"
+            }
+          }
+        ]
+      },
+      "page": "/treningi",
+      "endPage": "/turnieje",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 36
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "button",
+        "name": "Powtórz ruch wieży"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "animation",
+        "name": "mat-rook-slide",
+        "completed": true
+      },
+      "timeoutMs": 4500,
+      "page": "/turnieje",
+      "source": {
+        "file": "src/lib/Piece.svelte",
+        "line": 82
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Klub",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/klub"
+          },
+          {
+            "kind": "text",
+            "contains": "Dołączyły do niego wieża i pion."
+          },
+          {
+            "kind": "element",
+            "query": {
+              "role": "img",
+              "name": "Porcelanowe figury z bordowym paskiem: wieża, skoczek i pion"
+            }
+          }
+        ]
+      },
+      "page": "/turnieje",
+      "endPage": "/klub",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 36
+      }
+    }
+  ],
+  "startPath": "/treningi",
+  "intent": "A visitor can find the replay on Treningi",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/treningi"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/klub"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-a-visitor-can-find-the-replay-on-treningi"
+}

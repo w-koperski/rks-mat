@@ -1,35 +1,14 @@
-# Stage 1: Build the application
-FROM gplane/pnpm:8.6.1-node20-alpine AS builder
+FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
 WORKDIR /app
-# Copy package files and lockfile separately
-COPY package*.json ./
-COPY pnpm-lock.yaml ./
-# RUN pnpm install
-# # Fetch packages and cache them using the shared cache
-# RUN --mount=type=cache,id=pnpm-store,target=/root/.pnpm-store/v3 \
-#     pnpm fetch
-# Install packages offline using the fetched packages
-RUN pnpm install --prefer-offline --frozen-lockfile
-# Copy application files
+RUN corepack enable
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
-# Build the application
 RUN pnpm run build
 
-# Stage 2: Run the application with production dependencies
-FROM gplane/pnpm:8.6.1-node20-alpine
-WORKDIR /app
-# Copy package files and lockfile from the builder stage
-COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/pnpm-lock.yaml ./
-# Fetch production packages and cache them using the shared cache
-# RUN --mount=type=cache,id=pnpm-store,target=/root/.pnpm-store/v3 \
-#     pnpm fetch --prod
-# Install production packages offline using the fetched packages
-RUN pnpm install --prefer-offline --frozen-lockfile --prod
-# Copy the build output from the builder stage
-COPY --from=builder /app/build ./
-# Expose port 8080 for the application
+FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/build /srv/site
 EXPOSE 8080
-ENV PORT=8080
-# Run the application
-CMD ["node", "./index.js"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
