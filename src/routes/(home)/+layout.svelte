@@ -234,7 +234,7 @@
         <a class="btn" href="/contact"
           ><span class="scale-50 sm:scale-100 w-3 sm:w-5"
             ><Icon src={Phone} size="20px" /></span
-          ><span class="text-xs sm:text-sm">+48 537 884 283</span></a
+          ><span class="text-xs sm:text-sm">+48 887 769 921</span></a
         >
       </div>
     </div>
