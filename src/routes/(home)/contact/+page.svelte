@@ -44,7 +44,7 @@
       >
       <span class="flex gap-2"
         ><span><Icon src={Phone} size="24px" /></span><span
-          >+48 887 769 921</span
+          >+48 537 884 283</span
         ></span
       >
     </div>
