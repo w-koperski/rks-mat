@@ -1,6 +1,6 @@
 export const club = {
-	phone: '+48 537 884 283',
-	tel: 'tel:+48537884283',
+	phone: '+48 887 769 921',
+	tel: 'tel:+48887769921',
 	email: 'rks.mat.szachy@gmail.com',
 	map: 'https://goo.gl/maps/sSFe8TpYa4q77qAN8',
 	facebook: 'https://www.facebook.com/rks.mat.rsl',
