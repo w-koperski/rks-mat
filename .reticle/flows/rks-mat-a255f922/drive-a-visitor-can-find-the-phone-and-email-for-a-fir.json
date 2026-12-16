@@ -20,6 +20,11 @@
             "pathname": "/kontakt"
           },
           {
+            "kind": "animation",
+            "name": "mat-bishop-slide",
+            "completed": true
+          },
+          {
             "kind": "element",
             "query": {
               "testid": "club-phone"

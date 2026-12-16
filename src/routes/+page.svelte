@@ -71,7 +71,7 @@
 		align-items: center;
 	}
 	.copy {
-		padding-block: 3.65rem 5.25rem;
+		padding-block: 3.65rem;
 		position: relative;
 		z-index: 1;
 		width: 55%;

@@ -181,18 +181,6 @@
 		.board-cover .chapter-copy p {
 			font-size: clamp(1rem, 3.8vw, 1.15rem);
 		}
-	}
-	@media (min-width: 761px) {
-		.intro .wrap:has(.engraving) p {
-			max-width: min(47ch, 59%);
-		}
-	}
-	@media (max-width: 760px) {
-		.intro .wrap:has(.engraving) h1 {
-			max-width: 76%;
-			font-size: clamp(2.6rem, 12.5vw, 4.7rem);
-			line-height: 1.28;
-		}
 		.intro::before {
 			background-size: 5rem 5rem;
 		}

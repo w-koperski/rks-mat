@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "name": "drive-the-text-zaczyna-a-jako-zawodniczka-appears",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797391192539,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "testid",
+        "value": "anna-hampel"
+      },
+      "args": {
+        "key": "Enter"
+      },
+      "action": "press",
+      "expect": {
+        "kind": "text",
+        "contains": "Zaczynała jako zawodniczka",
+        "visible": true
+      },
+      "page": "/#szkoleniowcy",
+      "source": {
+        "file": "src/lib/Coaches.svelte",
+        "line": 46
+      }
+    }
+  ],
+  "startPath": "/#szkoleniowcy",
+  "intent": "The text \"Zaczynała jako zawodniczka\" appears",
+  "intentDerived": true,
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/#szkoleniowcy"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/#szkoleniowcy"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  }
+}

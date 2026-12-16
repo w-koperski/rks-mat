@@ -74,6 +74,7 @@
 	img {
 		aspect-ratio: 3/2;
 		object-fit: cover;
+		filter: grayscale(1) sepia(0.18) contrast(1.04);
 	}
 	/* All photos travel together on wide screens. No featured or delayed profile. */
 	@supports (animation-timeline: view()) {
@@ -89,12 +90,10 @@
 		from {
 			clip-path: inset(0 0 16%);
 			transform: translateY(1.25rem);
-			filter: saturate(0.35);
 		}
 		to {
 			clip-path: inset(0);
 			transform: none;
-			filter: none;
 		}
 	}
 	h3 {

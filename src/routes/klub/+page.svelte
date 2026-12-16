@@ -5,17 +5,19 @@
 	import Coaches from '$lib/Coaches.svelte';
 	import Groups from '$lib/Groups.svelte';
 	import Icon from '$lib/Icon.svelte';
-	import Frontispiece from '$lib/Frontispiece.svelte';
+	import Piece from '$lib/Piece.svelte';
 </script>
 
-<div class="intro">
+<div class="intro board-cover">
 	<div class="wrap">
-		<h1>RKS „Mat”</h1>
-		<Frontispiece chapter="club" />
-		<p>
-			Trenujemy w domu kultury na Bykowinie i w rudzkich szkołach podstawowych. W ligach gramy
-			dwiema drużynami: juniorską i seniorską.
-		</p>
+		<Piece name="krol" />
+		<div class="chapter-copy">
+			<h1>RKS „Mat”</h1>
+			<p>
+				Trenujemy w domu kultury na Bykowinie i w rudzkich szkołach podstawowych. W ligach gramy
+				dwiema drużynami: juniorską i seniorską.
+			</p>
+		</div>
 	</div>
 </div>
 <section class="wrap band split">
@@ -84,9 +86,9 @@
 		<div>
 			<h2>Skoczek z Bykowiny</h2>
 			<p class="mt-6">
-				Biały skoczek z naszego herbu dał początek małemu zestawowi figur na tej stronie. Dołączyły
-				do niego wieża i pion. Dlaczego porcelana? Właśnie na Bykowinie działała fabryka porcelany
-				„Huta Franciszka”, którą mieszkańcy nazywali „Porcelanką”.
+				Biały skoczek z naszego herbu dał początek zestawowi bierek na tej stronie. Dołączyły do
+				niego wieża, pion, król, goniec i hetman. Dlaczego porcelana? Na Bykowinie działała fabryka
+				porcelany „Huta Franciszka”, którą mieszkańcy nazywali „Porcelanką”.
 			</p>
 			<a
 				class="inline-flex items-center gap-2 min-h-11 mt-4"
@@ -99,6 +101,12 @@
 </section>
 
 <style>
+	@media (max-width: 760px) {
+		h1 {
+			width: max-content;
+			max-width: 150%;
+		}
+	}
 	.porcelain {
 		background: radial-gradient(
 			ellipse at 29% 42%,

@@ -21,65 +21,33 @@
             "pathname": "/"
           },
           {
-            "kind": "element",
-            "query": {
-              "role": "button",
-              "name": "Powtórz ruch skoczka"
+            "kind": "animation",
+            "name": "mat-knight-jump",
+            "completed": true
+          },
+          {
+            "kind": "not",
+            "predicate": {
+              "kind": "element",
+              "query": {
+                "role": "button",
+                "name": "Powtórz ruch skoczka"
+              }
             }
           }
         ]
       },
+      "timeoutMs": 4000,
       "page": "/treningi",
       "endPage": "/",
       "source": {
         "file": "src/routes/+layout.svelte",
         "line": 29
       }
-    },
-    {
-      "tool": "reticle_act",
-      "anchor": {
-        "kind": "role",
-        "role": "button",
-        "name": "Powtórz ruch skoczka"
-      },
-      "args": {},
-      "action": "click",
-      "expect": {
-        "kind": "animation",
-        "completed": true
-      },
-      "timeoutMs": 4000,
-      "page": "/",
-      "source": {
-        "file": "src/lib/Piece.svelte",
-        "line": 82
-      }
-    },
-    {
-      "tool": "reticle_act",
-      "anchor": {
-        "kind": "role",
-        "role": "button",
-        "name": "Powtórz ruch skoczka"
-      },
-      "args": {},
-      "action": "click",
-      "expect": {
-        "kind": "animation",
-        "name": "mat-knight-jump",
-        "completed": true
-      },
-      "timeoutMs": 4000,
-      "page": "/",
-      "source": {
-        "file": "src/lib/Piece.svelte",
-        "line": 82
-      }
     }
   ],
   "startPath": "/treningi",
-  "intent": "Visitors can return home and find the knight replay control.",
+  "intent": "The knight jumps when a visitor returns home. No replay button appears.",
   "requires": [
     {
       "kind": "route",

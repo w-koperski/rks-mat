@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import Icon from './Icon.svelte';
-	import { onMount } from 'svelte';
 	const pieces = {
-		skoczek: { label: 'skoczka', width: 800, height: 1290, small: 360, file: 1, rank: 2 },
-		pion: { label: 'piona', width: 520, height: 913, small: 260, file: 0, rank: 2 },
-		wieza: { label: 'wieży', width: 520, height: 897, small: 260, file: 1, rank: 0 }
+		skoczek: { width: 800, height: 1290, small: 360, file: 1, rank: 2 },
+		pion: { width: 520, height: 913, small: 260, file: 0, rank: 2 },
+		wieza: { width: 520, height: 897, small: 260, file: 1, rank: 0 },
+		krol: { width: 520, height: 1190, small: 260, file: 0, rank: 1 },
+		goniec: { width: 520, height: 1034, small: 260, file: 2, rank: 2 },
+		hetman: { width: 520, height: 1041, small: 260, file: 0, rank: 4 }
 	};
 	let { name }: { name: keyof typeof pieces } = $props();
 	const model = $derived(pieces[name]);
@@ -29,75 +30,56 @@
 			distance: Math.abs(file) + Math.abs(rank)
 		};
 	});
-	let move = $state(0);
-	let canReplay = $state(false);
-	onMount(() => {
-		canReplay = true;
-	});
 </script>
 
-{#key move}
-	<div class="scene {name}" aria-hidden="true" style:--mask={`url('${base}/${name}-small.webp')`}>
-		<div class="studio"></div>
-		<svg viewBox="0 0 1000 1000" class="board">
-			<defs>
-				<linearGradient id="glaze" x2="0.25" y2="1">
-					<stop stop-color="#fff4d7" /><stop offset="1" stop-color="#d68b70" />
-				</linearGradient>
-			</defs>
-			{#each tiles as tile (tile.points)}
-				<polygon
-					class:landing={tile.home}
-					style:--delay={`${tile.distance * 48}ms`}
-					points={tile.points}
-					fill={tile.home
-						? 'url(#glaze)'
-						: tile.file === model.file && tile.rank === model.rank
-							? '#de8c73'
-							: tile.light
-								? '#b84454'
-								: '#41071b'}
-				/>
-			{/each}
-		</svg>
-		<div class="floor-shadow play"></div>
-		<div class="glow"></div>
-		<div class="piece play">
-			<div class="porcelain">
-				<img
-					alt=""
-					src={`${base}/${name}-bykowina.webp`}
-					srcset={`${base}/${name}-small.webp ${model.small}w, ${base}/${name}-bykowina.webp ${model.width}w`}
-					sizes={name === 'skoczek'
-						? '(max-width:760px) 36vw, (max-width:1350px) 24vw, 375px'
-						: '(max-width:760px) 20vw, (max-width:1440px) 14vw, 200px'}
-					width={model.width}
-					height={model.height}
-					fetchpriority="high"
-				/>
-			</div>
+<div class="scene {name}" aria-hidden="true" style:--mask={`url('${base}/${name}-small.webp')`}>
+	<div class="studio"></div>
+	<svg viewBox="0 0 1000 1000" class="board">
+		<defs>
+			<linearGradient id="glaze-{name}" x2="0.25" y2="1">
+				<stop stop-color="#fff4d7" /><stop offset="1" stop-color="#d68b70" />
+			</linearGradient>
+		</defs>
+		{#each tiles as tile (tile.points)}
+			<polygon
+				class:landing={tile.home}
+				style:--delay={`${tile.distance * 48}ms`}
+				points={tile.points}
+				fill={tile.home
+					? `url(#glaze-${name})`
+					: tile.file === model.file && tile.rank === model.rank
+						? '#de8c73'
+						: tile.light
+							? 'var(--light-square, #b84454)'
+							: 'var(--dark-square, #41071b)'}
+			/>
+		{/each}
+	</svg>
+	<div class="floor-shadow play"></div>
+	<div class="glow"></div>
+	<div class="piece play">
+		<div class="porcelain">
+			<img
+				alt=""
+				src={`${base}/${name}-bykowina.webp`}
+				srcset={`${base}/${name}-small.webp ${model.small}w, ${base}/${name}-bykowina.webp ${model.width}w`}
+				sizes={name === 'skoczek'
+					? '(max-width:760px) 36vw, (max-width:1350px) 24vw, 375px'
+					: '(max-width:760px) 20vw, (max-width:1440px) 14vw, 200px'}
+				width={model.width}
+				height={model.height}
+				loading={name === 'hetman' ? 'lazy' : 'eager'}
+				fetchpriority={name === 'hetman' ? 'auto' : 'high'}
+			/>
 		</div>
 	</div>
-{/key}
-{#if canReplay}
-	<button
-		class:compact={name !== 'skoczek'}
-		aria-label={`Powtórz ruch ${model.label}`}
-		onclick={() => move++}
-	>
-		{#key move}<span class="dial" class:spinning={move > 0}>
-				<Icon name="replay" size={18} />
-			</span>{/key}
-		<span>Powtórz ruch</span>
-	</button>
-{/if}
+</div>
 
 <style>
 	.scene,
 	.piece,
 	.floor-shadow,
-	.board,
-	button {
+	.board {
 		position: absolute;
 	}
 	.scene {
@@ -239,21 +221,28 @@
 		animation-name: cast;
 	}
 	/* On the chapter pages the sliding piece and its shadow stay in contact. */
-	.scene:is(.pion, .wieza) {
+	.scene:not(.skoczek) {
 		left: 74%;
 		height: min(calc(100% - 1.75rem), 32vw, 29rem);
 	}
-	.pion .porcelain {
-		width: 39%;
-		left: 30.5%;
+	.scene:not(.skoczek) .porcelain {
+		width: var(--base-width);
+		left: calc((100% - var(--base-width)) / 2);
 		bottom: 14%;
 	}
-	.wieza .porcelain {
-		width: 43%;
-		left: 28.5%;
-		bottom: 14%;
+	.pion {
+		--base-width: 39%;
 	}
-	.scene:is(.pion, .wieza) .board {
+	.wieza {
+		--base-width: 43%;
+	}
+	.krol {
+		--base-width: 34%;
+	}
+	.goniec {
+		--base-width: 38%;
+	}
+	.scene:not(.skoczek) .board {
 		transform: none;
 	}
 	.pion .play {
@@ -261,6 +250,48 @@
 	}
 	.wieza .play {
 		animation-name: mat-rook-slide;
+	}
+	.krol .play {
+		animation-name: mat-king-step;
+	}
+	.goniec .play {
+		animation-name: mat-bishop-slide;
+	}
+	.scene.hetman {
+		--base-width: 39%;
+		--light-square: #f7fbef;
+		--dark-square: #87afa1;
+		height: 100%;
+		left: 50%;
+	}
+	.hetman .play {
+		animation-name: mat-queen-advance;
+	}
+	.hetman .board {
+		mask-image: radial-gradient(ellipse 29% 26% at 50% 80%, black 35%, transparent);
+	}
+	.hetman .floor-shadow {
+		opacity: 0.55;
+	}
+	.hetman :is(.play, .studio, .glow, polygon),
+	.hetman .porcelain::after {
+		animation-play-state: var(--queen-motion, running);
+	}
+	@keyframes -global-mat-queen-advance {
+		from {
+			transform: translateY(-21.27%) scale(0.397);
+		}
+	}
+	/* Project (0,1) and (2,2) with the same perspective as the board. */
+	@keyframes -global-mat-king-step {
+		from {
+			transform: translateY(-9.71%) scale(0.725);
+		}
+	}
+	@keyframes -global-mat-bishop-slide {
+		from {
+			transform: translate(61.36%, -15.23%) scale(0.568);
+		}
 	}
 	@keyframes -global-mat-pawn-advance {
 		from {
@@ -307,65 +338,14 @@
 			transform: none;
 		}
 	}
-	button {
-		display: flex;
-		z-index: 2;
-		align-items: center;
-		gap: 0.55rem;
-		left: 0;
-		bottom: 3%;
-		font-size: 0.875rem;
-		font-weight: 620;
-		height: 44px;
-	}
-	.dial {
-		display: grid;
-		place-items: center;
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		border: 1px solid #fff9ed99;
-		transition:
-			transform 0.48s var(--settle),
-			background 0.25s,
-			color 0.25s;
-	}
-	button.compact {
-		left: auto;
-		right: 0;
-		top: 0.55rem;
-		bottom: auto;
-	}
-	.compact .dial {
-		background: #540923b3;
-		width: 44px;
-		height: 44px;
-	}
-	.compact span + span {
-		display: none;
-	}
-	button:is(:hover, :focus-visible) .dial {
-		color: var(--color-glaze);
-		background: var(--color-ivory);
-		transform: rotate(-40deg);
-	}
-	.spinning {
-		animation: dial 1.22s var(--settle);
-	}
-	@keyframes dial {
-		from {
-			rotate: 1turn;
-		}
-	}
-	@media (min-width: 761px) and (max-width: 970px) {
-		button {
-			bottom: 1.2%;
-		}
-	}
 	@media (max-width: 760px) {
-		.scene.pion {
+		.scene.pion,
+		.scene.krol {
 			left: 78%;
 			height: min(49vw, 15rem);
+		}
+		.scene.goniec {
+			height: min(39vw, 15rem);
 		}
 		.scene.wieza {
 			left: 72%;
@@ -380,15 +360,6 @@
 		.board {
 			transform-origin: 50% 82%;
 			transform: skewX(45deg);
-		}
-		button {
-			bottom: 3%;
-			font-size: 0.81rem;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		button {
-			display: none;
 		}
 	}
 </style>

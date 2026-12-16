@@ -1,0 +1,69 @@
+{
+  "version": 2,
+  "name": "drive-the-queen-moves-when-visitors-scroll-to-the-resu",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797392207011,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "heading",
+        "name": "Przy szachownicy"
+      },
+      "args": {
+        "block": "start"
+      },
+      "action": "scrollIntoView",
+      "expect": {
+        "kind": "animation",
+        "name": "mat-queen-advance",
+        "completed": true
+      },
+      "timeoutMs": 4000,
+      "page": "/",
+      "source": {
+        "file": "src/lib/Results.svelte",
+        "line": 30
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Turnieje i wyniki"
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "route",
+        "pathname": "/turnieje"
+      },
+      "page": "/",
+      "endPage": "/turnieje",
+      "source": {
+        "file": "src/lib/Results.svelte",
+        "line": 31
+      }
+    }
+  ],
+  "startPath": "/",
+  "intent": "The queen moves when visitors scroll to the results on the home page.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/turnieje"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  },
+  "intentId": "flow:drive-the-queen-moves-when-visitors-scroll-to-the-resu"
+}

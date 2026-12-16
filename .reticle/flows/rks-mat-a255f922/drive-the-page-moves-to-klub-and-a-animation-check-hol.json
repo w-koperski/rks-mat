@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "name": "drive-the-page-moves-to-klub-and-a-animation-check-hol",
+  "projectId": "rks-mat-a255f922",
+  "createdAt": 1797391290460,
+  "steps": [
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Klub",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/klub"
+          },
+          {
+            "kind": "animation",
+            "name": "mat-king-step",
+            "completed": true
+          }
+        ]
+      },
+      "timeoutMs": 4500,
+      "page": "/#szkoleniowcy",
+      "endPage": "/klub",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 37
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Porcelana w zbiorach miejskiego muzeum"
+      },
+      "action": "scrollIntoView",
+      "args": {},
+      "expect": {
+        "kind": "text",
+        "contains": "Dołączyły do niego wieża, pion, król, goniec i hetman.",
+        "visible": true
+      },
+      "page": "/klub",
+      "source": {
+        "file": "src/routes/klub/+page.svelte",
+        "line": 93
+      }
+    },
+    {
+      "tool": "reticle_act",
+      "anchor": {
+        "kind": "role",
+        "role": "link",
+        "name": "Kontakt",
+        "within": [
+          "navigation"
+        ]
+      },
+      "args": {},
+      "action": "click",
+      "expect": {
+        "kind": "allOf",
+        "predicates": [
+          {
+            "kind": "route",
+            "pathname": "/kontakt"
+          },
+          {
+            "kind": "animation",
+            "name": "mat-bishop-slide",
+            "completed": true
+          }
+        ]
+      },
+      "timeoutMs": 4500,
+      "page": "/klub",
+      "endPage": "/kontakt",
+      "source": {
+        "file": "src/routes/+layout.svelte",
+        "line": 37
+      }
+    }
+  ],
+  "startPath": "/#szkoleniowcy",
+  "intent": "Visitors see the king move, read about the porcelain set and see the bishop move on the contact page.",
+  "requires": [
+    {
+      "kind": "route",
+      "pathname": "/#szkoleniowcy"
+    }
+  ],
+  "ensures": [
+    {
+      "kind": "route",
+      "pathname": "/kontakt"
+    }
+  ],
+  "author": {
+    "agent": "opencode"
+  }
+}

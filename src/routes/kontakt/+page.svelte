@@ -1,23 +1,25 @@
 <script lang="ts">
 	import { club } from '$lib/club';
 	import Icon from '$lib/Icon.svelte';
-	import Frontispiece from '$lib/Frontispiece.svelte';
+	import Piece from '$lib/Piece.svelte';
 	import { resolve } from '$app/paths';
 </script>
 
-<div class="intro">
+<div class="intro board-cover">
 	<div class="wrap">
-		<h1>Kontakt</h1>
-		<Frontispiece chapter="contact" />
-		<p>
-			Pierwszy trening? Powiedz nam, kto chce grać i czy zna już zasady. Dobierzemy grupę i
-			potwierdzimy godzinę spotkania.
-		</p>
+		<Piece name="goniec" />
+		<div class="chapter-copy">
+			<h1>Kontakt</h1>
+			<p>
+				Pierwszy trening? Powiedz nam, kto chce grać i czy zna już zasady. Dobierzemy grupę i
+				potwierdzimy godzinę spotkania.
+			</p>
+		</div>
 	</div>
 </div>
 <div class="wrap split band">
 	<section>
-		<h2>Porozmawiajmy</h2>
+		<h2 class="whitespace-nowrap">Porozmawiajmy</h2>
 		<div class="mt-6 flex flex-col items-start gap-2">
 			<a class="link" data-testid="club-phone" rel="external" href={club.tel}>
 				<Icon name="phone" />{club.phone}
@@ -44,3 +46,17 @@
 		</div>
 	</section>
 </div>
+
+<style>
+	section {
+		container-type: inline-size;
+	}
+	h2 {
+		font-size: min(14cqi, clamp(2.4rem, 4.7vw, 5rem));
+	}
+	@media (min-width: 761px) {
+		.split {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+</style>
